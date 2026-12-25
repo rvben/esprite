@@ -11,7 +11,7 @@ ifdef AGENTGAUGE_SRC
 CMAKE_ARGS += -DAGENTGAUGE_SRC=$(AGENTGAUGE_SRC)
 endif
 
-.PHONY: configure build test consumer-test screenshot scenario goldens release install dist clean qemu-fetch qemu-fixtures qemu-test qemu-goldens
+.PHONY: configure build test consumer-test screenshot scenario goldens release install dist clean qemu-fetch qemu-ci-deps qemu-fixtures qemu-rgb-fixture qemu-lvgl-fixture qemu-test qemu-goldens
 
 configure:
 	cmake -S . -B $(BUILD) $(CMAKE_ARGS)
@@ -74,9 +74,21 @@ clean:
 qemu-fetch:
 	bash tools/qemu/fetch-qemu.sh
 
+# Install the runtime libraries the prebuilt emulator needs (Debian/Ubuntu,
+# uses sudo apt-get); see the script for how the list is derived.
+qemu-ci-deps:
+	bash tools/qemu/ci-deps.sh
+
 # Build QEMU test flash images (needs docker + arduino-cli): tests/fixtures/qemu/
 qemu-fixtures:
 	bash tools/qemu/build-fixtures.sh
+	bash tools/qemu/build-lvgl-fixture.sh
+
+# One fixture each, as the QEMU workflow builds them on a cache miss.
+qemu-rgb-fixture:
+	bash tools/qemu/build-rgb-fixture.sh
+
+qemu-lvgl-fixture:
 	bash tools/qemu/build-lvgl-fixture.sh
 
 # Regenerate the emulator golden screenshots from the fixture scenarios
