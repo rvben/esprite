@@ -84,8 +84,8 @@ jobs:
           fi
       - name: Publish to PyPI
         run: |
-          pipx run --spec build pyproject-build --outdir packaging/pypi/dist packaging/pypi
-          pipx run twine upload --skip-existing packaging/pypi/dist/*
+          pipx run --spec build==1.6.1 pyproject-build --outdir packaging/pypi/dist packaging/pypi
+          pipx run --spec twine==7.0.0 twine upload --skip-existing packaging/pypi/dist/*
         env:
           TWINE_USERNAME: __token__
           TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
