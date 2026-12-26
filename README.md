@@ -152,6 +152,18 @@ The suite covers the CLI contract, daemon recovery, HTML bridge lifecycle,
 framebuffer rendering, GPIO behavior, LVGL flushes and optional QEMU fixtures.
 Run `clispec score ./build/esprite` separately when the CLI Spec checker is installed.
 
+### Quick board tests with FTLC
+
+With [FTLC](https://github.com/rysana-os/ftlc) on your PATH, run `make test-ftlc`
+or supply the compiler with `make test-ftlc FTLC=/path/to/ftlc`. This optional
+command compiles the vendored dependencies, shims and three example sketches
+directly from source. It runs the display, input, serial, BLE and preferences
+tests plus boot and touch checks for `sample_gfx`, `cyd` and `cyd_tft`.
+
+The runner uses a private temporary directory and needs no CMake downloads.
+It was tested with FTLC 0.4.23 on Linux x86-64 and Apple Silicon macOS.
+Use `make test` for full validation, including the CLI and LVGL.
+
 ## Go further
 
 - [Add a firmware project](docs/onboarding.md)

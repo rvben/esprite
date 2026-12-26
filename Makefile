@@ -47,6 +47,10 @@ dist: release
 test: build
 	ctest --test-dir $(BUILD) --output-on-failure --timeout 90
 
+.PHONY: test-ftlc
+test-ftlc:
+	sh tools/test-ftlc.sh
+
 # Build a throwaway consumer project that FetchContents esprite and produces a
 # per-project runner, proving esprite is consumable as a dependency.
 consumer-test:
