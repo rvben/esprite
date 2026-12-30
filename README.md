@@ -161,7 +161,9 @@ directly from source. It runs the display, input, serial, BLE and preferences
 tests plus boot and touch checks for `sample_gfx`, `cyd` and `cyd_tft`.
 
 The runner uses a private temporary directory and needs no CMake downloads.
-It was tested with FTLC 0.4.23 on Linux x86-64 and Apple Silicon macOS.
+On Linux x86-64, `make test-ftlc-linux` downloads FTLC 0.5.6 to a temporary
+directory and verifies its SHA-256 before use. CI runs this check in parallel
+with both complete builds.
 Use `make test` for full validation, including the CLI and LVGL.
 
 ## Go further

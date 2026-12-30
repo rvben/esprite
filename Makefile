@@ -47,6 +47,18 @@ dist: release
 test: build
 	ctest --test-dir $(BUILD) --output-on-failure --timeout 90
 
+# A throwaway Linux compiler for the independent board check. The complete
+# build and release keep the system toolchain.
+.PHONY: test-ftlc-linux
+test-ftlc-linux:
+	@set -eu; \
+	  test "$$(uname -sm)" = "Linux x86_64"; \
+	  tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
+	  curl -fsSL --max-time 60 https://rysana.com/ftlc/releases/0.5.6/ftlc-x64-linux -o "$$tmp/ftlc"; \
+	  echo "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004  $$tmp/ftlc" | sha256sum -c -; \
+	  chmod +x "$$tmp/ftlc"; \
+	  FTLC="$$tmp/ftlc" sh tools/test-ftlc.sh
+
 .PHONY: test-ftlc
 test-ftlc:
 	sh tools/test-ftlc.sh

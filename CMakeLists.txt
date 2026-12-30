@@ -110,10 +110,14 @@ set(LV_BUILD_CONF_PATH ${CMAKE_CURRENT_SOURCE_DIR}/peripherals/lvgl/lv_conf.h
 set(CONFIG_LV_BUILD_DEMOS         OFF CACHE BOOL "" FORCE)
 set(CONFIG_LV_BUILD_EXAMPLES      OFF CACHE BOOL "" FORCE)
 set(CONFIG_LV_USE_THORVG_INTERNAL OFF CACHE BOOL "" FORCE)
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
 FetchContent_Declare(lvgl
-    GIT_REPOSITORY https://github.com/lvgl/lvgl.git
-    GIT_TAG v9.5.0
-    GIT_SHALLOW TRUE)
+    URL https://codeload.github.com/lvgl/lvgl/tar.gz/85aa60d18b3d5e5588d7b247abf90198f07c8a63
+    URL_HASH SHA256=b32747cf6568d86a5cb9d30f53970bec1c7a322cb624c4158d4b0e348324146b
+    DOWNLOAD_DIR "${CMAKE_BINARY_DIR}/downloads"
+    DOWNLOAD_NAME lvgl-9.5.0.tar.gz)
 FetchContent_MakeAvailable(lvgl)
 
 # LVGL globs its NEON .S sources unconditionally. We use the NONE asm path, and
