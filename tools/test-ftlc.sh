@@ -28,6 +28,7 @@ sketch cyd_tft cydtft
     -I. -Icore -Ithird_party -Ishims/arduino -Ishims/net -Ishims/esp \
     -Iperipherals/display -Iperipherals/gfx -Iperipherals/ble \
     -Iperipherals/input -Iperipherals/tft_espi \
+    -Ibackends/qemu backends/qemu/screendump.cpp \
     core/runtime.cpp core/target.cpp shims/esp/preferences.cpp \
     shims/arduino/arduino_clock.cpp shims/arduino/serial.cpp \
     peripherals/display/framebuffer.cpp peripherals/display/screenshot.cpp \
@@ -37,6 +38,7 @@ sketch cyd_tft cydtft
     "$work/sample_gfx.cpp" targets/sample_gfx/board.cpp \
     "$work/cyd.cpp" targets/cyd/board.cpp \
     "$work/cyd_tft.cpp" targets/cyd_tft/board.cpp \
+    tests/test_target.cpp tests/test_wifimanager.cpp tests/test_qemu_screendump.cpp \
     tests/test_smoke.cpp tests/test_arduino.cpp tests/test_ble.cpp \
     tests/test_framebuffer.cpp tests/test_heapcaps.cpp tests/test_prefs.cpp \
     tests/test_screenshot.cpp tests/test_serial.cpp tests/test_tft_espi.cpp \
